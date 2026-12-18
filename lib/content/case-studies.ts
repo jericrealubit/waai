@@ -41,9 +41,7 @@
  *    Subscriptions are collected manually, not through Stripe. One store per
  *    account. cpos.au is canonical — never cite the vercel.app deploy. No
  *    client store is named anywhere; don't imply one.
- *  - Goodlist: the Android build is in Google Play OPEN TESTING, not a
- *    production release — never "on Google Play" as if shipped; update this
- *    rule when it is. No iOS app (iPhone users use the web build). The repo's
+ *  - Goodlist is available on iOS, Android and the web. The repo's
  *    store screenshots are HTML mockups — never use them. Purchases and push
  *    are unverified as live: no paying-user or install claims. The home-screen
  *    widget landed after the 1.5.0 release — don't cite it. "12 languages" is
@@ -579,7 +577,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "goodlist",
     name: "Goodlist",
     client: "WA AI Digital",
-    sector: "Shared to-dos, alarms & meds · Android & web",
+    sector: "Shared to-dos, alarms & meds · iOS, Android & web",
     liveUrl: "https://goodlist.au/?utm_source=waai&utm_medium=referral&utm_campaign=goodlist_case_study",
     liveLabel: "Goodlist",
     gated: false,
@@ -590,15 +588,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       caption: "The Tasks tab on Android — filters, the task list and voice entry",
     },
     outcome:
-      "Personal and shared to-dos, medicine schedules and alarms that keep ringing until they're answered — one Expo codebase on Android and the web.",
+      "Goodlist brings shared tasks, medicine schedules and reminders together on iOS, Android and the web.",
     summary:
-      "Our own task app for personal to-dos and for sharing them with a family or a small team, with recurring tasks, medicine schedules and persistent alarms built in. One codebase runs on Android and on the web; there's no iPhone app, so iPhone users use the web build.",
+      "Goodlist is available on iOS, Android and the web. Families and small teams can share recurring tasks, track medicine doses and set persistent alarms.",
     problem:
       "A household's jobs end up spread across a shared list in one app, reminders in another and medicine times in a third — and a single notification is easy to swipe away and forget. The reminders that matter most are exactly the ones that can't be allowed to fail quietly.",
     approach: [
-      "Built one Expo Router codebase for Android and the web — five tabs (Tasks, Calendar, Meds, Group, Settings), typed routes and the React Compiler — rather than two apps that drift apart.",
+      "Built the iOS, Android and web apps from one Expo Router codebase, with typed routes and the React Compiler.",
       "Made it offline-first: the query cache persists to the device, changes made without a signal queue up and replay when it returns, and Supabase Realtime keeps a shared group's lists in step.",
-      "Scheduled alarms on the device rather than pushing them from a server, through a small Kotlin module for exact alarms — re-ringing every five minutes for up to twelve hours until answered. It asks only for SCHEDULE_EXACT_ALARM, because Google Play restricts USE_EXACT_ALARM.",
+      "On Android, a Kotlin module schedules exact alarms on the device. Alarms repeat every five minutes for up to twelve hours until answered. The module asks only for SCHEDULE_EXACT_ALARM, because Google Play restricts USE_EXACT_ALARM.",
       "Modelled medicine as schedules plus recorded doses, and derived missed doses instead of storing them, so the history can never disagree with the schedule.",
       "Kept Premium out of the app's hands: entitlements live in the database and are written only by a RevenueCat webhook running as a Supabase Edge Function.",
     ],
@@ -607,7 +605,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Voice entry uses the phone's own speech recogniser, and no audio is kept. English only, for now.",
       "Legal and guide text is written once and rendered both in the app and on the docs site — CI fails if the two drift apart.",
       "Over-the-air updates are keyed to a fingerprint of the native runtime, so a JavaScript update can't land on a build it wasn't made for.",
-      "The Android build is in Google Play open testing, not yet a production release — which is why the live link here is the web build, the version anyone can open today.",
+      "The Goodlist homepage links to the App Store for iOS, Google Play for Android and the web app for browser access.",
     ],
     /* Checkable by signing up on the web build. The repo is private. */
     metrics: [
