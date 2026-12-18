@@ -580,10 +580,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "Goodlist",
     client: "WA AI Digital",
     sector: "Shared to-dos, alarms & meds · Android & web",
-    liveUrl: "https://goodlist.expo.app/",
-    liveLabel: "goodlist.expo.app",
-    // The web build opens on sign-in; anyone can create an account.
-    gated: true,
+    liveUrl: "https://goodlist.au/?utm_source=waai&utm_medium=referral&utm_campaign=goodlist_case_study",
+    liveLabel: "Goodlist",
+    gated: false,
     screenshot: {
       src: "/work/goodlist.webp",
       // A real capture from the Android app, not the repo's store artwork.
